@@ -1,0 +1,23 @@
+name: Trigger statichost.eu build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST to statichost.eu builder
+        env:
+          # Optional: only needed if authentication is enabled under "Source & build" in the site settings.
+          STATICHOST_TOKEN: ${{ secrets.STATICHOST_TOKEN }}
+        run: |
+          if [ -n "$STATICHOST_TOKEN" ]; then
+            curl --fail --silent --show-error -X POST \
+              -H "Authorization: Bearer $STATICHOST_TOKEN" \
+              https://builder.statichost.eu/apps-svenwal-de
+          else
+            curl --fail --silent --show-error -X POST https://builder.statichost.eu/apps-svenwal-de
+          fi
