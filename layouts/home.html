@@ -1,0 +1,10 @@
+{{ define "main" }}
+<header class="hero">
+  <p class="eyebrow">apps.svenwal.de</p>
+  <h1>Apps by <span>Sven Walther</span></h1>
+  <p class="intro">{{ site.Params.intro }}</p>
+</header>
+<ul class="grid">
+  {{ range (site.GetPage "/apps").RegularPages.ByWeight }}{{ partial "card.html" . }}{{ end }}
+</ul>
+{{ end }}

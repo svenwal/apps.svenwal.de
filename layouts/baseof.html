@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ .Params.htmllang | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+</head>
+<body>
+  <main>{{ block "main" . }}{{ end }}</main>
+  <footer>
+    <span>&copy; {{ now.Year }} Sven Walther</span>
+    <nav>
+      <a href="{{ "impressum/" | relURL }}">Imprint</a>
+      <a href="{{ "privacy/" | relURL }}">Privacy</a>
+      <a href="mailto:{{ site.Params.contact }}">Contact</a>
+    </nav>
+  </footer>
+</body>
+</html>

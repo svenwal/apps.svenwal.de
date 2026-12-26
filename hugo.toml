@@ -1,0 +1,9 @@
+baseURL = "https://apps.svenwal.de/"
+locale = "en"
+title = "Apps by Sven Walther"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  description = "Software I have developed and provide."
+  intro = "Software I have developed and provide."
+  contact = "sven@svenwal.de"

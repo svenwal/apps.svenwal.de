@@ -1,0 +1,18 @@
+<li class="card {{ .Params.state | urlize }}">
+  <div class="top">
+    <img src="{{ strings.TrimPrefix "/" .Params.icon | relURL }}" alt="" width="64" height="64">
+    <div class="badges">
+      <span class="badge state">{{ .Params.state }}</span>
+      {{ with .Params.access }}<span class="badge access">{{ . }}</span>{{ end }}
+    </div>
+  </div>
+  <h2>{{ .Title }}</h2>
+  <div class="text">{{ .Content }}</div>
+  {{ with .Params.note }}<p class="note">{{ . }}</p>{{ end }}
+  <div class="actions">
+    {{ with .Params.link }}<a class="button" href="{{ . }}">Visit {{ $.Title }} <span aria-hidden="true">→</span></a>{{ end }}
+    {{ if .Params.access }}<a class="button" href="{{ printf "mailto:%s?subject=%s%%20access%%20request" site.Params.contact (replace .Title " " "%20") | safeURL }}">Request access <span aria-hidden="true">→</span></a>{{ end }}
+    {{ with .Params.example }}<a class="secondary" href="{{ .url }}">Live example</a>{{ end }}
+    {{ if not (or .Params.link .Params.access) }}<span class="pending">Link coming soon</span>{{ end }}
+  </div>
+</li>
